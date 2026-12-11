@@ -1,0 +1,160 @@
+@use "/src/sass/base/variables.scss" as *;
+
+.footer {
+  padding-top: 50px;
+  background-color: $dark;
+  &__heading {
+    color: $light;
+    margin-bottom: 40px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  &__text {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: $light;
+    margin-bottom: 40px;
+  }
+  &__input {
+    width: 293px;
+    height: 32px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid $ui-active;
+    background-color:transparent;
+    display: block;
+    margin-bottom: 20px;
+    padding: 0 5px 15px 5px;
+    color: $ui-active;
+    &::placeholder {
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      color: $ui-active;
+    }
+  }
+  &__checkbox {
+    position: relative;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    border: 1px solid $light;
+    margin-right: 15px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: all 0.2s;
+    &:checked {
+      background-color: $light;
+      border-color: $dark;
+      &::after {
+        content: '';
+        position: absolute;
+        //первый способ
+        // color: $dark;
+        // font-size: 14px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        //второй способ
+        width: 10px;
+        height: 20px;
+        transform: rotate(45deg);
+        border-right: 2px solid #d22856;
+        border-bottom: 2px solid #d22856;
+      }
+    }
+  }
+  &__label {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    color: $light;
+    a {
+      text-decoration: none;
+      color: #A22DC6;
+    }
+  }
+  &__nav {
+    ul {
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+    }
+  }
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 66px;
+  }
+  &__links-block {
+    margin-bottom: 40px;
+  }
+  &__link {
+    a {
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      color: $light;
+      text-decoration: none;
+    }
+  }
+  &__social {
+    margin-bottom: 40px;
+  }
+  &__social-block {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    column-gap: 10px;
+    a {
+      display: block;
+			color: $light;
+			text-decoration: none;
+			font-size: 24px;
+    }
+    & span:before {
+      margin: 0;
+    } 
+  }
+  &__copyright {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: $light;
+    padding-bottom: 50px;
+    text-align: center;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .footer {
+    &__wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    &__newsletter {
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .footer {
+    &__newsletter {
+      width: auto;
+    }
+  }
+}
